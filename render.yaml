@@ -1,0 +1,22 @@
+services:
+  - type: web
+    name: the-six-idiots
+    runtime: node
+    plan: free
+    buildCommand: npm ci --omit=dev
+    startCommand: npm start
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: HIDE_SECONDS
+        value: "25"
+      - key: SEEK_SECONDS
+        value: "150"
+      # Optional TURN for voice chat on strict NATs (see README):
+      # - key: TURN_URLS
+      #   sync: false
+      # - key: TURN_USERNAME
+      #   sync: false
+      # - key: TURN_CREDENTIAL
+      #   sync: false
